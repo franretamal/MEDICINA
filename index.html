@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Malla Medicina UBA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #b03060;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .column {
+      background: #ffe4ec;
+      border-radius: 12px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .column h2 {
+      text-align: center;
+      color: #b03060;
+      font-size: 18px;
+    }
+    .subject {
+      background: #fff;
+      border: 2px solid #b03060;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 6px 0;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+    .subject:hover {
+      background: #ffe0ee;
+    }
+    .subject.approved {
+      background: #ffd1e3;
+      text-decoration: line-through;
+    }
+    .subject.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+      position: relative;
+    }
+    .subject.locked::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      background: #333;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: pre-line;
+      display: none;
+    }
+    .subject.locked:hover::after {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Malla Curricular Medicina - UBA</h1>
+  <div class="container" id="malla"></div>
+
+  <script>
+    const materias = [
+      {
+        ciclo: "CBC",
+        items: [
+          "Int. Pensamiento Científico",
+          "Int. Con. Sociedad y Estado",
+          "Química",
+          "Biología Celular",
+          "Matemática",
+          "Biofísica"
+        ]
+      },
+      {
+        ciclo: "Ciclo Biomédico - 1º Año",
+        items: [
+          { nombre: "Anatomía", requisitos: ["CBC"] },
+          { nombre: "Histología", requisitos: ["CBC"] },
+          { nombre: "Embriología", requisitos: ["CBC"] },
+          { nombre: "Genética", requisitos: ["CBC"] },
+          { nombre: "Salud Mental", requisitos: ["CBC"] },
+          { nombre: "Salud Pública", requisitos: ["CBC"] },
+          { nombre: "Bioética", requisitos: ["CBC"] },
+          { nombre: "In
